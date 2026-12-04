@@ -14,8 +14,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
-      - run: gradle build
+      - name: Unpack and build
+        run: |
+          unzip -q -o tornado-mod-fabric-1.21.1.zip
+          cd tornado-mod
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: tornado-mod
-          path: build/libs/*.jar
+          path: tornado-mod/build/libs/*.jar
