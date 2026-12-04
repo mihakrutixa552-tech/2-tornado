@@ -14,10 +14,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
-      - name: Unpack and build
+      - name: Unpack, patch and build
         run: |
           unzip -q -o tornado-mod-fabric-1.21.1.zip
           cd tornado-mod
+          sed -i 's/BlockPos.ofFloat(new Vec3d(x, y + 10, z))/BlockPos.ofFloored(x, y + 10, z)/' src/main/java/com/tornadomod/client/TornadoFunnelRenderer.java
           gradle build
       - uses: actions/upload-artifact@v4
         with:
